@@ -1,3 +1,9 @@
+## 0.5.7
+
+* **Inline keyboard focus uses a rounded outline on each line.** `InlineText`
+  keeps the label's colors, and the outline spans words and spaces even when
+  the label wraps.
+
 ## 0.5.6
 
 * **Links and actions in a paragraph have one Tab stop.** `InlineText` keeps

@@ -223,17 +223,18 @@ void main() {
       await tester.sendKeyEvent(LogicalKeyboardKey.tab);
       await tester.pump();
       final Finder continuation = find.text('document');
-      expect(
-        tester.widget<Text>(continuation).style?.backgroundColor,
-        isNotNull,
-      );
+      final Finder firstWord = find.text('first');
+      expect(Focus.of(tester.element(firstWord)).hasPrimaryFocus, isTrue);
       await tester.sendKeyEvent(LogicalKeyboardKey.enter);
       await tester.pump();
       expect(clicks, 1);
 
       await tester.sendKeyEvent(LogicalKeyboardKey.tab);
       await tester.pump();
-      expect(tester.widget<Text>(continuation).style?.backgroundColor, isNull);
+      expect(
+        Focus.of(tester.element(find.text('get'))).hasPrimaryFocus,
+        isTrue,
+      );
       await tester.sendKeyEvent(LogicalKeyboardKey.enter);
       await tester.pump();
       expect(actions, 1);
@@ -242,10 +243,7 @@ void main() {
       await tester.sendKeyEvent(LogicalKeyboardKey.tab);
       await tester.sendKeyUpEvent(LogicalKeyboardKey.shiftLeft);
       await tester.pump();
-      expect(
-        tester.widget<Text>(continuation).style?.backgroundColor,
-        isNotNull,
-      );
+      expect(Focus.of(tester.element(firstWord)).hasPrimaryFocus, isTrue);
 
       final Finder surface = find.descendant(
         of: find.ancestor(of: continuation, matching: find.byType(RouteLink)),
