@@ -1,3 +1,9 @@
+## 0.5.8
+
+* **`SliverAlignedRows`** builds variable-height grid rows lazily and adapts
+  the number of columns to the space available to the sliver. Scrolling
+  keeps mounted rows without rebuilding them.
+
 ## 0.5.7
 
 * **Inline keyboard focus uses a rounded outline on each line.** `InlineText`

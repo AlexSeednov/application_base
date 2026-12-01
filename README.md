@@ -84,7 +84,7 @@ dependencies:
     git:
       url: https://github.com/AlexSeednov/application_base
       tag_pattern: v{{version}}
-    version: 0.5.6
+    version: 0.5.8
 ```
 
 The package registers its services through an injectable micro-package module.
@@ -1219,6 +1219,11 @@ of the screen's state so resizing can preserve loaded data.
 and footer their full width. `SliverFooter` can also be used in a custom scroll
 view. Set `primary: false` on a nested view and pass application-specific
 physics when needed.
+
+`SliverAlignedRows` builds a grid lazily in a vertical scroll view. It chooses
+the column count from the width left after padding and sidebars. Items share
+the same column width, and each row takes the height of its tallest item.
+Mounted rows keep their widget instances during ordinary scrolling.
 
 `PullToRefresh` takes a refresh callback, drag distance and indicator builder.
 It supports a custom scroll notification predicate and a moving edge offset.
